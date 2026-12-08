@@ -1,0 +1,14 @@
+services:
+  loki:
+    image: grafana/loki:3.4.2
+    container_name: snap-loki
+    restart: unless-stopped
+    command: "-config.file=/etc/loki/local-config.yaml"
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - ./loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+
+volumes:
+  loki_data:

@@ -10,10 +10,9 @@ pnpm web          # http://localhost:5173
 pnpm dev          # API on http://localhost:8000, needed for live mode
 ```
 
-Or bring up everything with `docker compose up`, then open `http://localhost:5173`. The `web`
-service proxies `/api`, `/health` and `/metrics` to `http://api:8000` inside Compose, so the browser
-needs no CORS configuration. Locally the proxy target is `http://localhost:8000`; override it with
-`API_TARGET=... pnpm web`.
+Docker runs only the infrastructure: `docker compose up -d` starts Postgres, Redis and the
+monitoring stack. The API and console run locally with the commands above. The local proxy targets
+`http://localhost:8000`; override it with `API_TARGET=... pnpm web`.
 
 ## Folder structure
 

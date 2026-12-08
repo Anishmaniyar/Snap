@@ -1,0 +1,9 @@
+name: snap
+
+include:
+  - ./docker/postgres/compose.yaml
+  - ./docker/redis/compose.yaml
+  - ./docker/monitoring/prometheus/compose.yaml
+  - ./docker/monitoring/grafana/compose.yaml
+  - ./docker/monitoring/loki/compose.yaml
+  - ./docker/monitoring/alloy/compose.yaml
